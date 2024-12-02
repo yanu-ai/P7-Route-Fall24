@@ -1,10 +1,10 @@
 ## Starter Code and Using Git
 
-**_You should have installed all software (Java, Git, VS Code) before completing this project._** You can find the [directions for installation here](https://coursework.cs.duke.edu/201fall23/resources-201/-/blob/main/installingSoftware.md) (including workarounds for submitting without Git if needed).
+**_You should have installed all software (Java, Git, VS Code) before completing this project._** You can find the [directions for installation here](https://coursework.cs.duke.edu/201fall24/resources-201/-/blob/main/installingSoftware.md) (including workarounds for submitting without Git if needed).
 
 We'll be using Git and the installation of GitLab at [coursework.cs.duke.edu](https://coursework.cs.duke.edu). All code for classwork will be kept here. Git is software used for version control, and GitLab is an online repository to store code in the cloud using Git.
 
-**[This document details the workflow](https://coursework.cs.duke.edu/201fall23/resources-201/-/blob/main/projectWorkflow.md) for downloading the starter code for the project, updating your code on coursework using Git, and ultimately submitting to Gradescope for autograding.** We recommend that you read and follow the directions carefully this first time working on a project! While coding, we recommend that you periodically (perhaps when completing a method or small section) push your changes as explained in below.
+**[This document details the workflow](https://coursework.cs.duke.edu/201fall24/resources-201/-/blob/main/projectWorkflow.md) for downloading the starter code for the project, updating your code on coursework using Git, and ultimately submitting to Gradescope for autograding.** We recommend that you read and follow the directions carefully when working on a project! While coding, we recommend that you periodically (perhaps when completing a method or small section) push your changes as explained.
 
 ## Details on Git with a Partner
 
@@ -27,15 +27,17 @@ This process works as long as only one person is editing at a time, and **you al
 
 There are many ways to resolve these conflicts, essentially you just need to pick which of the different versions of the code you want to go with. See the [working together Git tutorial](https://gitlab.oit.duke.edu/academic-technology/cct/-/blob/master/git/working_together.md) and the [branching and merging Git tutorial](https://gitlab.oit.duke.edu/academic-technology/cct/-/blob/master/git/branching_merging.md) from the Duke Colab for more information. You can also refer to our [Git troubleshooting document](https://coursework.cs.duke.edu/201-public-documentation/resources-201/-/blob/main/troubleshooting.md#git-faq). 
 
-## Classes Provided when you Clone Starting Code
+## Classes Provided to you
 
 ### The `Point` Class
 
 You are provided in the starter code with `Point.java` that represents an immutable (meaning it cannot be changed after creation) point on the Earth's surface. Each such point consists of a [latitude](https://en.wikipedia.org/wiki/Latitude), or north-south angle relative to the equator, and a [longitude](https://en.wikipedia.org/wiki/Longitude), or east-west angle relative to the prime meridian. We use the convention whereby **latitudes and longitudes are both measured in degrees between -180.0 and 180.0**, where positive latitudes are for north of the equator and negative latitudes are for south of the equator. Similarly, positive longitudes are for east of the prime meridian, and negative longitudes are for west of the equator. 
 
-Vertices/nodes in the graph we will use to represent the United States highway system will be `Point` objects. You should not need to do edit anything in the `Point` class. However, you may wish to use the various methods that are supplied for you. These methods are described in more detail in the expandable section below.
+Vertices/nodes in the graph we will use to represent the United States highway system will be `Point` objects. You should not need to do edit anything in the `Point` class. However, you will use the various methods that are supplied for you. These methods are described in more detail below.
 
 ### Point class Methods
+
+You'll absolutely need to call `distance` and you'll likely call `toString` indirectly to print `Point` objects. Similarly, `hashCode`, `equals`, and perhaps `compare` will be called indirectly when you use `Set<Point>` or `Map<Point, ...>` objects.
 
 - `getLat` and `getLon` are getter methods for returning the values of the private latitude and longitude instance variables. 
 - The `distance` method calculates the "straight-line" distance in US miles from one point to another. Note that latitudes and longitudes are *angles* and not x-y coordinates, so this calculation requires trigonometric projection onto a sphere. This can get a little complicated, see [great circle distances](https://en.wikipedia.org/wiki/Great-circle_distance) if you're curious, but you do **not** need to understand or change this math. Please use the `distance` method provided and do not alter or implement a different one, for the sake of consistency with the autograder.
@@ -48,6 +50,8 @@ Vertices/nodes in the graph we will use to represent the United States highway s
 ### The `Visualize` Class
 
 One rewarding part of this project is creating visualizations of the route(s) computed by your algorithms. To do this, you are provided with `Visualize.java` (which, in turn, uses `StdDraw.java`, though you won't need to directly call anything from this). You do not need to edit the `Visualize` class, though you will use it. The Visualize class is described in more detail below.
+
+You do *NOT* need to read/understand the `Visualize` class. It's used in the `GraphDemo` project which is likely the only use in the programs you'll write.
 
 The constructor to create a `Visualize` object has two parameters. `visFile` should be a file in the `.vis` format:
 ```
@@ -77,7 +81,7 @@ As an example, here is screen-capture of `drawRoute` from Miami FL to Seattle WA
 
 ## Graph Data
 
-A graph consists of a number of vertices/nodes and the connections between them (known as edges). Our data represents highway networks, where vertices/nodes are points (see the [`Point` class](#the-point-class)) on the Earth's surface and the edges represent road segments. Our graph is **undirected**, meaning we assume every edge can be traversed in either direction. Our graph is also **weighted**, meaning the edges are not all of the same length. **The weight of an edge is the straight-line distance between its endpoints**, see [the `Point` class](#the-point-class) for the `distance` method.
+A graph consists of a number of vertices/nodes and the connections between them (known as edges). Our data represents highway networks, where vertices/nodes are points (see the [`Point` class](#the-point-class)) on the Earth's surface and the edges represent road segments. In this program a graph is **undirected**, meaning we assume every edge can be traversed in either direction. Our graph is also **weighted**, meaning the edges are not all of the same length. **The weight of an edge is the straight-line distance between its endpoints**, see [the `Point` class](#the-point-class) for the `distance` method.
 
 The data we work with was originally pulled from the [METAL project by Dr. James D. Teresco](https://courses.teresco.org/metal/graph-formats.shtml). This data is intended for educational use only and not for any commercial purposes. It has been slightly modified and stored as `.graph` files inside of the `data` folder. Three `.graph` files are supplied, the first two are small and intended for development, testing, and debugging, and the third is much larger and intended for use in the final demo. All three have corresponding `.vis` and `.png` files for use with `Visualize`.
 
@@ -90,9 +94,9 @@ The data we work with was originally pulled from the [METAL project by Dr. James
   <img width="300" src="images/durhamGraph.png">
 </div>
 
-3. `usa.graph` contains over 85 thousand vertices and edges representing the (continental) United States Highway Network. This is the network on which you will ultimately produce your demo, and for which the efficiency or not of your implementations may become noticeable.
+3. `usa.graph` contains over 85 thousand vertices and edges representing the (continental) United States Highway Network. This is the network on which you will will likely produce your demo, and for which the efficiency or not of your implementations may become noticeable.
 
-The format of a `.graph` file is described in more detail in the expandable section below.
+The format of a `.graph` file is described in more detail in the section below.
 
 ### Details on the `.graph` file format
 
@@ -109,29 +113,28 @@ index_v_edge1 index_v_edge1 optional_edge1_name
 ```
 In other words:
 - The first line consists of the number of vertices and edges respectively, space separated.
-- The next `num_vertices` lines describe one vertex/node per line, giving its name/label, then its latitude, then its longitude, all space separated.
+- The next `num_vertices` lines describe one vertex/node per line, giving its name/label, then its latitude, then its longitude, all space separated. **In your program you'll almost certainly ignore the name.**
 - The next `num_edges` lines describe one edge per line, giving the index of its first endpoint and then the index of its second endpoint, space separated. These indices refer to the order in which the vertices/nodes appear in this file (0-indexed). For example, `0 1` would mean there is an edge between the first and second vertices listed above in the file. 
 - There may or may not be an edge label/name after the indices for each edge; `simple.graph` and `durham.graph` do not include these labels, but `usa.graph` does, so you will need to be able to handle both cases.
 
 
 ## Method initialize
 
-The method should read the data from the file and create a representation of the graph, **stored in the instance variables** so that the graph representation is avaialble to subsequent method calls. If the file cannot be opened or does not have the correct format, the method throws an `IOException`, for example:
+The method should read the data from the file and create a representation of the graph, **stored in the instance variables** so that the graph representation is available in all `GraphProcessor` method calls. If the file cannot be opened or does not have the correct format, the method throws an `IOException`, for example:
 ```java
 throw new IOException("Could not read .graph file");
 ```
+You're given a start for this method that reads the file using line-oriented reading. This means each line of the file is read, then split into data that you'll write code to process.  You may find [the `Double.parseDouble()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html#parseDouble(java.lang.String)) and [the `Integer.parseInt()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html#parseInt(java.lang.String)) helpful for converting a String version of a number to the number itself. 
 
-You can see previous projects for examples of reading data from files, or you can see the `readVis` method in the `Visualize` class of the starter code. For example, you can create a `Scanner` to read from the input stream. See the documentation for the java [`Scanner` class here](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html). Chapter 4 of the course Zybook also includes a section on file input. You might use the `hasNextDouble()`, `nextDouble()`, `hasNextInteger()`, and `nextInteger()`, etc. methods to read a value at a time, or you can just use [the `nextLine()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html#nextLine()) to read a line at a time and then `split` the resulting String. If you take the latter approach, you may find [the `Double.parseDouble()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html#parseDouble(java.lang.String)) and [the `Integer.parseInt()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html#parseInt(java.lang.String)) helpful for converting a String of a number to the number itself. You can also review the reading code you wrote in *P1: NBody*.
+**There are comments in the program you clone indicating where you'll need to add code to process each line.**
 
-**You are strongly encouraged to read the data file using `.hasNextLine` and `.nextLine` methods, then parsing the line using `.split(",")` and other methods as described above.** Using `.nextInteger` may require you to skip newlines that aren't read by `nextInteger`. 
-
-Method `initialize` should always be called first before any of the subsequent methods. Make sure to verify that your `initialize` method is working as you expect it to before proceeding, as an incorrect `initialize` method will also cause problems with later methods. You might consider, for example, implementing a `main` method purely for verification purposes, and printing or using the debugger to view your graph representation of `simple.graph`, comparing to what is visualized in `simpleGraph.png`; see the section on the  `.graph` format for graphs above.
+Method `initialize` should always be called first before any of the subsequent methods. Make sure to verify that your `initialize` method is working as you expect it to before proceeding, as an incorrect `initialize` method will also cause problems with later methods. You might consider, for example, implementing a `main` method purely for verification purposes, and printing your graph representation of `simple.graph`, comparing to what is visualized in `simpleGraph.png`; see the section on the  `.graph` format for graphs above.
 
 ## Using JUnit
 
 You'll need to configure VS Code for using JUnit in this project.
 
-VS Code, by default, runs JUnit tests in a *different* working directory than your project directory. This causes a problem for JUnit tests on this particular project because the JUnit tests need to call your `initialize` method which opens files using a relative path from the project directory (for example, `data/simple.graph`). The simplest way to fix this is to change the working directory for JUnit with VS Code, which you can do in the following steps.
+VS Code, by default, runs JUnit tests in a *different* working directory than your project directory. This may cause a problem for JUnit tests on this particular project because the JUnit tests need to call your `initialize` method which opens files using a relative path from the project directory (for example, `data/simple.graph`). The simplest way to fix this is to change the working directory for JUnit with VS Code, which you can do in the following steps.
 
 1. Open your `settings.json` file in VS Code. To do this, open the command palette (`shift` + `command` + `p` on a Mac, or `shift` + `ctrl` + `p` on Windows) and type "settings.json". Select "Preferences: Open Workspace Settings (JSON)."
 Edit your `java.test.config` in VS Code, or
@@ -149,9 +152,18 @@ That should be it!
 
 ## Dijsktra's algorithm for method `route`
 
-This method will require you to search in the graph itself, and must also take into account the fact that the graph is weighted while searching for shortest paths. You will need to use Dijkstra's algorithm to accomplish this. You can use the `java.util` data structure `PriorityQueue` with an appropriate `Comparator`. Note that this data structure does not support operations to change the priority of an element, so instead your implementation should simply `add` an element again any time a new shorter path is discovered, with the corresponding smaller distance. You may test correctness using `testRoute()` in JUnit. We discussed this code in class on December 4.
+This method will require you to search in the graph itself, and must also take into account the fact that the graph is weighted while searching for shortest paths. You will use Dijkstra's algorithm to accomplish this. You may test correctness using `testRoute()` in JUnit. 
 
-The runtime complexity of your implementation should be at most $`O(N+M) \log(N))`$ where $`N`$ is the number of vertices in the graph, $`M`$ is the number of edges in the graph, and we are assuming that each vertex is connected to at most a constant number of other vertices due to the way we use the `PriorityQueue`. Note that the autograder has efficiency tests for full credit. 
+You're given a method `slowRoute` that finds a shortest path very inefficiently. You can use this, for example, in `PathBenchmark` once you've implemented all methods in `GraphProcessor` other than `route` For example, the output of `slowRoute` should be as shown below, though the timings will be different.
+
+```
+0.064 secs, 186.979 at 147	 White Plains NY to Boston MA
+0.092 secs, 346.013 at 185	 Wilmington NC to Cherokee NC
+0.016 secs, 294.669 at 105	 Phoenix AZ to Las Vegas NV
+0.011 secs, 455.768 at 177	 Missoula MT to Boise ID
+```
+
+The runtime complexity of your implementation should be at most $`O(V+E) \log(V))`$ where $`V`$ is the number of vertices in the graph, $`E`$ is the number of edges in the graph, and we are assuming that each vertex is connected to at most a constant number of other vertices due to the way we use the `PriorityQueue`. Note that the autograder has efficiency tests for full credit. Implementing `route` as described below and in class will achieve this runtime.
 
 ## GraphDemo User Input
 
@@ -159,11 +171,14 @@ The runtime complexity of your implementation should be at most $`O(N+M) \log(N)
 
 An extensive list of latitude-longitude coordinates for US Cities has been included in `data/uscities.csv` (that the file is a `.csv` means each row contains an entry where the values are separated/delimited by commas `,`). This data was obtained from [simplemaps.com](https://simplemaps.com/data/us-cities) for educational use only. 
 
-The code you're given finds a path between Miami FL and Seattle WA. You can modify the code to allow the user to input their source and destination cities by typing them into the terminal. You are welcome to implement whatever input format you prefer, but you're given code you can uncomment and use. For example, in the code you'll see a `Scanner` object initialized to `System.in` to read user input from the terminal. See the documentation for the java [`Scanner` class here](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html) which includes an example reading from `System.in`.
+The code you're given allows the user to input their source and destination cities by selecting them using a standard Java GUI element as illustrated below. You select a city by starting to type and then double-clicking the chosen city.
 
-Note that if you are running directly from VS Code and want to get user input form the terminal, you need to make sure VS Code is configured to use the terminal for standard input/output. That is the default, but you may have optionally changed to use the debug console, in which case you would want to switch back. [See the directions here](https://https://coursework.cs.duke.edu/201fall23/resources-201/-/blob/main/installingSoftware.md#optional-change-program-output-from-console-to-terminal) and make sure you have selected `integratedTerminal`.
+<div align="center">
+  <img width="300" src="images/choosestart.png">
+  <img width="300" src="images/chooseend.png">
+</div>
 
-1. A user should be able to indicate two cities in the United States. Choose two that are reasonably far apart (say, 1,000 miles or more) for the demo. 
+1. A user is able to indicate two cities in the United States. Choose two that are reasonably far apart (say, 1,000 miles or more) for the demo. Or choose close cities to help debug.
 
 2. For each of the user indicated points, the demo locates the closest vertex of the road network from `usa.graph`, the large data file containing the highway network of the USA.
 
@@ -173,7 +188,7 @@ Note that if you are running directly from VS Code and want to get user input fo
 
 5. The demo generates a visualization of the route calculated projected onto the map of the USA (see `images/usa.png` and `data/usa.vis`). You can do this using the [`Visualize` class](#the-visualize-class).
 
-The code you're given does this for hard-wired Miami FL and Seattle WA. If you uncomment the user-interaction code, you'll be able to enter Durham NC and other cities. As a challenge, write code to find routes between three cities. The image below, for example, routes from Miami FL to San Diego CA and then to Seattle WA. You can write and call code to find such segmented routes as a challenge.
+As a challenge, write code to find routes between three cities. The image below, for example, routes from Miami FL to San Diego CA and then to Seattle WA. You can write and call code to find such segmented routes as a challenge.
 
 <details>
 <summary>Click for Image</summary>
