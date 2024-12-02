@@ -18,15 +18,19 @@ connection to the Bear Maps project from UC Berkeley's 61B course. It has been r
     - [The `Point` Class](#the-point-class)
     - [The `Visualize` Class](#the-visualize-class)
     - [Graph Data](#graph-data)
-- [Part 1: Implementing `GraphProcessor`](#part-1-implementing-graphprocessor)
-- [Part 2: Creating `GraphDemo`](#part-2-creating-graphdemo)
+- [Implementing `GraphProcessor`](#implementing-graphprocessor)
+- [Running `GraphDemo`](#running-graphdemo)
 - [Submitting and Grading](#submitting-and-grading)
 
 ## Project Introduction
 
 In this project you are asked to implement a routing service that represents the United States highway network as a graph and calculates routes and distances on this network. At a high level, you will implement `GraphProcessor` which stores a graph representation and provides public methods to answer connectivity, distance, and pathfinding queries. This part of the project will be autograded as per usual. 
 
-For engagement points you will run (the `main` method in) `GraphDemo` that produces visualization of the path finding you implemented, demonstrating the functionality of `GraphProcessor` and visualizing the results. You could, for example, include a video of your demo as part of submitting something for [P8 Create](https://docs.google.com/document/d/1UArW7KY-CWI-PYJFbw0L7_Iv4td_pS5Ah11VZOxRTN8/edit?usp=sharing).
+### Engagement when done
+
+For six engagement points you will run (the `main` method in) `GraphDemo` that produces a visualization of the path finding you implemented, demonstrating the functionality of `GraphProcessor` and visualizing the results. You're asked to choose start/end points you don't think others chose. Fill out [this form for engagement](https://bit.ly/p7-engage-2024): https://bit.ly/p7-engage-2024 
+
+You could, for example, include a video of your demo as part of submitting something for [P8 Create](https://docs.google.com/document/d/1UArW7KY-CWI-PYJFbw0L7_Iv4td_pS5Ah11VZOxRTN8/edit?usp=sharing).
 
 To complete the program, you'll need to understand the classes you're given and the code you're asked to write. The classes you're given include `Point` and `Visualize` (which uses the `StdDraw` class you used in *P1 NBody* and in *P5 Percolation*), and some JUnit testing classes. Details can be found in [details document](docs/details.md) with a high-level overview here.
 
