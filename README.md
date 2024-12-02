@@ -15,7 +15,7 @@ connection to the Bear Maps project from UC Berkeley's 61B course. It has been r
 ## Outline 
 
 - [Project Introduction](#project-introduction)
-    - [Summary](# summary)
+    - [Summary](#summary)
     - [The `Point` Class](#the-point-class)
     - [The `Visualize` Class](#the-visualize-class)
     - [Graph Data](#graph-data)
