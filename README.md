@@ -10,11 +10,12 @@ You are STRONGLY encouraged to work with a partner on this final project! See th
 
 This project was initially developed by Brandon Fain and the UTA/TA team in 201, with some ephemeral
 connection to the Bear Maps project from UC Berkeley's 61B course. It has been redesigned in recent 
-201 semesters.
+201 semesters to be doable in a week.
 
 ## Outline 
 
 - [Project Introduction](#project-introduction)
+    - [Summary](# summary)
     - [The `Point` Class](#the-point-class)
     - [The `Visualize` Class](#the-visualize-class)
     - [Graph Data](#graph-data)
@@ -33,6 +34,10 @@ For six engagement points you will run (the `main` method in) `GraphDemo` that p
 You could, for example, include a video of your demo as part of submitting something for [P8 Create](https://docs.google.com/document/d/1UArW7KY-CWI-PYJFbw0L7_Iv4td_pS5Ah11VZOxRTN8/edit?usp=sharing).
 
 To complete the program, you'll need to understand the classes you're given and the code you're asked to write. The classes you're given include `Point` and `Visualize` (which uses the `StdDraw` class you used in *P1 NBody* and in *P5 Percolation*), and some JUnit testing classes. Details can be found in [details document](docs/details.md) with a high-level overview here.
+
+## Summary
+
+You'll implement four methods in `GraphProcessor.java`. Details below. You *must* implement `initialize` first. Then you should implement methods `nearestPoint`, `routeDistance`, and `connected` in any order, using supplied JUnit tests to verify partial correctness. Then you implement `route` (Dijkstra's shortest path algorithm). After testing, you should run `GraphDemo` for engagement, and modify `PathBenchmark` to compare your implementation with the supplied `slowRoute` method for partial correctness.
 
 ## Classes
 
