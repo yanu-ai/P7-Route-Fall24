@@ -122,7 +122,7 @@ public class GraphProcessor {
      * @param end last value in route
      * @return list of points that lead to end
      */
-    private List<Point> path(Map<Point,Point> predMap, Point end){
+    private List<Point> findPath(Map<Point,Point> predMap, Point end){
         LinkedList<Point> list = new LinkedList<>();
         list.add(end);
         // TODO: add all predecessors to list and return
@@ -158,28 +158,28 @@ public class GraphProcessor {
         HashMap<Point,Point> predMap = new HashMap<>();
         predMap.put(start,null);
         HashSet<Point> visited = new HashSet<>();
-        HashMap<Point,Double> distance = new HashMap<>();
-        distance.put(start,0.0);
+        HashMap<Point,Double> distanceMap = new HashMap<>();
+        distanceMap.put(start,0.0);
 
-        while (distance.size() < myGraph.size()){
-            Point current = minPoint(distance,visited);
+        while (distanceMap.size() < myGraph.size()){
+            Point current = minPoint(distanceMap,visited);
             visited.add(current);
             
             if (current.equals(end)){
                 break;
             }
-            double d = distance.get(current);
+            double d = distanceMap.get(current);
             for(Point p : myGraph.get(current)){
                 double weight = p.distance(current);
                 double newDistance = d + weight;
 
-                if (!visited.contains(p) &&  newDistance < distance.getOrDefault(p,Double.MAX_VALUE)){
-                    distance.put(p,newDistance);
+                if (!visited.contains(p) &&  newDistance < distanceMap.getOrDefault(p,Double.MAX_VALUE)){
+                    distanceMap.put(p,newDistance);
                     predMap.put(p,current);
                 }
             }
         }
-        List<Point> list =  path(predMap,end);
+        List<Point> list =  findPath(predMap,end);
         return list;
     }
 
