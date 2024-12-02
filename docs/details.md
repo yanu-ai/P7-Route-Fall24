@@ -29,6 +29,8 @@ There are many ways to resolve these conflicts, essentially you just need to pic
 
 ## Classes Provided to you
 
+You're given several classes, but you'll only need to add code to `GraphProcessor.java` (you may decide to modify lines in `PathBenchmark.java`). However, you should understand the `Point` class and be aware of the other classes below.
+
 ### The `Point` Class
 
 You are provided in the starter code with `Point.java` that represents an immutable (meaning it cannot be changed after creation) point on the Earth's surface. Each such point consists of a [latitude](https://en.wikipedia.org/wiki/Latitude), or north-south angle relative to the equator, and a [longitude](https://en.wikipedia.org/wiki/Longitude), or east-west angle relative to the prime meridian. We use the convention whereby **latitudes and longitudes are both measured in degrees between -180.0 and 180.0**, where positive latitudes are for north of the equator and negative latitudes are for south of the equator. Similarly, positive longitudes are for east of the prime meridian, and negative longitudes are for west of the equator. 
@@ -49,9 +51,9 @@ You'll absolutely need to call `distance` and you'll likely call `toString` indi
 
 ### The `Visualize` Class
 
-One rewarding part of this project is creating visualizations of the route(s) computed by your algorithms. To do this, you are provided with `Visualize.java` (which, in turn, uses `StdDraw.java`, though you won't need to directly call anything from this). You do not need to edit the `Visualize` class, though you will use it. The Visualize class is described in more detail below.
-
 You do *NOT* need to read/understand the `Visualize` class. It's used in the `GraphDemo` project which is likely the only use in the programs you'll write.
+
+One rewarding part of this project is creating visualizations of the route(s) computed by your algorithms. To do this, you are provided with `Visualize.java` (which, in turn, uses `StdDraw.java`, though you won't need to directly call anything from this). You do not need to edit the `Visualize` class, though you will use it. The Visualize class is described in more detail below.
 
 The constructor to create a `Visualize` object has two parameters. `visFile` should be a file in the `.vis` format:
 ```
@@ -79,7 +81,11 @@ As an example, here is screen-capture of `drawRoute` from Miami FL to Seattle WA
 </div>
 </details>
 
-## Graph Data
+## Code in `GraphProcessor.java`
+
+You'll need to implement `initialize` before other code works. As part of understanding `initialize` you'll need to have a high-level understanding of the file format for data representing locations and roads in this project since they'll be the basis of the graph you'll use. But the visualization of routes/cities uses a different image file format described first. You'll choose which of `simple`, `durham` or `usa` you'll use in running `GraphDemo` which calls `GraphProcessor`.
+
+### Graph Data
 
 A graph consists of a number of vertices/nodes and the connections between them (known as edges). Our data represents highway networks, where vertices/nodes are points (see the [`Point` class](#the-point-class)) on the Earth's surface and the edges represent road segments. In this program a graph is **undirected**, meaning we assume every edge can be traversed in either direction. Our graph is also **weighted**, meaning the edges are not all of the same length. **The weight of an edge is the straight-line distance between its endpoints**, see [the `Point` class](#the-point-class) for the `distance` method.
 
@@ -97,6 +103,14 @@ The data we work with was originally pulled from the [METAL project by Dr. James
 3. `usa.graph` contains over 85 thousand vertices and edges representing the (continental) United States Highway Network. This is the network on which you will will likely produce your demo, and for which the efficiency or not of your implementations may become noticeable.
 
 The format of a `.graph` file is described in more detail in the section below.
+
+
+## Method initialize
+
+The method should read the data from the file and create a representation of the graph, **stored in the instance variables** so that the graph representation is available in all `GraphProcessor` method calls. If the file cannot be opened or does not have the correct format, the method throws an `IOException`, for example:
+```java
+throw new IOException("Could not read .graph file");
+```
 
 ### Details on the `.graph` file format
 
@@ -117,13 +131,8 @@ In other words:
 - The next `num_edges` lines describe one edge per line, giving the index of its first endpoint and then the index of its second endpoint, space separated. These indices refer to the order in which the vertices/nodes appear in this file (0-indexed). For example, `0 1` would mean there is an edge between the first and second vertices listed above in the file. 
 - There may or may not be an edge label/name after the indices for each edge; `simple.graph` and `durham.graph` do not include these labels, but `usa.graph` does, so you will need to be able to handle both cases.
 
+## Finishing `initialize`
 
-## Method initialize
-
-The method should read the data from the file and create a representation of the graph, **stored in the instance variables** so that the graph representation is available in all `GraphProcessor` method calls. If the file cannot be opened or does not have the correct format, the method throws an `IOException`, for example:
-```java
-throw new IOException("Could not read .graph file");
-```
 You're given a start for this method that reads the file using line-oriented reading. This means each line of the file is read, then split into data that you'll write code to process.  You may find [the `Double.parseDouble()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html#parseDouble(java.lang.String)) and [the `Integer.parseInt()` method](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html#parseInt(java.lang.String)) helpful for converting a String version of a number to the number itself. 
 
 **There are comments in the program you clone indicating where you'll need to add code to process each line.**
