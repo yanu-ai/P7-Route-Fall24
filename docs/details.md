@@ -178,11 +178,14 @@ You'll need to throw an exception if `start` and `end` are not connected or not 
 
 You'll create a `PriorityQueue<Point>` using a `Comparator` based on `distance` values. You are strongly encouraged to use `Double.compare(distance(a), distance(b))` for the value to return from the `Comparator` you create, or from the lambda expression you use. Since `compare` must return an `int` value, you'll either need a few `if` statements, or you can rely on `Double.compare` returning the appropiate `int` value.
 
+In the code you write, you'll remove a minimal vertex, `current` from the priority queue and check its adjacent
+vertices to see if the value in the `distance` map for these adjacent vertices is greate than the `distance` map value to `current` + weight of edge `[current,adjacent]` which is `current.distance(adjacent)`. If the new distance is less than the existing distance, update/replace/store the new distance in the `distance` map and add the adjacent vertex to the priority queue. You'll need to register `predMap.put(adjacent,current)` as well.
+
 <div align="center">
 <img width="500" src="images/dijkstra2.png">
 </div>
 
-
+After the loop (or from the loop body) you'll return the `List<Point>` that represents the shortest path from `start` to `end`. You're encouraged to use a private helper method for this, but you're not required to do so.
 
 ## GraphDemo User Input
 
