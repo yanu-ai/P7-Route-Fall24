@@ -172,11 +172,15 @@ The code for implementing Dijkstra's shortest path algorithm was discussed in cl
 You'll need to throw an exception if `start` and `end` are not connected or not in the graph. See the code in `slowRoute` for help with this. The code in that method will also help as you create and initialize two maps: `predMap` and `distance`. You'll have a choice of either adding every vertex (other than start) in the graph as a key to `distance` with a value of `Double.MAX_VALUE` or, alternatively, using
 `distance.getOrDefault(v, Double.MAX_VALUE)`. Using the latter approach saves an $O(V)$ operation, but it likely won't make a difference in timing.
 
+<div align="center">
 <img width="500" src="images/dijkstra1.png">
+</div>
 
 You'll create a `PriorityQueue<Point>` using a `Comparator` based on `distance` values. You are strongly encouraged to use `Double.compare(distance(a), distance(b))` for the value to return from the `Comparator` you create, or from the lambda expression you use. Since `compare` must return an `int` value, you'll either need a few `if` statements, or you can rely on `Double.compare` returning the appropiate `int` value.
 
+<div align="center">
 <img width="500" src="images/dijkstra2.png">
+</div>
 
 
 
