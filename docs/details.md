@@ -178,17 +178,17 @@ The runtime complexity of your implementation should be at most $`O(V+E) \log(V)
 
 The code for implementing Dijkstra's shortest path algorithm was discussed in class, pseudocode can be found in [Wikipedia](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) and elsewhere. The code discussed in class is reproduced below in two sections.
 
-You'll need to throw an exception if `start` and `end` are not connected or not in the graph. See the code in `slowRoute` for help with this. The code in that method will also help as you create and initialize two maps: `predMap` and `distance`. You'll have a choice of either adding every vertex (other than start) in the graph as a key to `distance` with a value of `Double.MAX_VALUE` or, alternatively, using
-`distance.getOrDefault(v, Double.MAX_VALUE)`. Using the latter approach saves an $O(V)$ operation, but it likely won't make a difference in timing.
+You'll need to throw an exception if `start` and `end` are not connected or not in the graph. See the code in `slowRoute` for help with this. The code in that method will also help as you create and initialize two maps: `predMap` and `distanceMap`. You'll have a choice of either adding every vertex (other than start) in the graph as a key to `distanceMap` with a value of `Double.MAX_VALUE` or, alternatively, using
+`distanceMap.getOrDefault(v, Double.MAX_VALUE)`. Using the latter approach saves an $O(V)$ operation, but it likely won't make a difference in timing.
 
 <div align="center">
 <img width="500" src="images/dijkstra1.png">
 </div>
 
-You'll create a `PriorityQueue<Point>` using a `Comparator` based on `distance` values. You are strongly encouraged to use `Double.compare(distance(a), distance(b))` for the value to return from the `Comparator` you create, or from the lambda expression you use. Since `compare` must return an `int` value, you'll either need a few `if` statements, or you can rely on `Double.compare` returning the appropiate `int` value.
+You'll create a `PriorityQueue<Point>` using a `Comparator` based on `distance` values. You are strongly encouraged to use `Double.compare(distanceMap.get(a), distanceMap.get(b))` for the value to return from the `Comparator` you create, or from the lambda expression you use. Since `compare` must return an `int` value, you'll either need a few `if` statements, or you can rely on `Double.compare` returning the appropiate `int` value.
 
 In the code you write, you'll remove a minimal vertex, `current` from the priority queue and check its adjacent
-vertices to see if the value in the `distance` map for these adjacent vertices is greate than the `distance` map value to `current` + weight of edge `[current,adjacent]` which is `current.distance(adjacent)`. If the new distance is less than the existing distance, update/replace/store the new distance in the `distance` map and add the adjacent vertex to the priority queue. You'll need to register `predMap.put(adjacent,current)` as well.
+vertices (call each `adj`) to see if the value in the `distanceMap` map for each `adj` vertex is greate than the `distanceMap`  value to `current` + weight of edge `[current,adj]` which is `current.distance(adj)`. If the new distance (from `start` to `adj`) value is less than the existing value, update/replace/store the new distance in the `distanceMap` map and add the adjacent vertex to the priority queue. You'll need to register `predMap.put(adj,current)` as well.
 
 <div align="center">
 <img width="500" src="images/dijkstra2.png">
